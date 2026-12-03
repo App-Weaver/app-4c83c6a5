@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { signInAction } from "@/app/actions/auth";
+import AuthForm from "@/components/AuthForm";
+import { getCurrentUser } from "@/lib/auth/session";
+
+export const metadata: Metadata = { title: "Sign in | Fabric Care Guide" };
+
+function safeNext(next: string | string[] | undefined) {
+  return typeof next === "string" && next.startsWith("/") && !next.startsWith("//") ? next : undefined;
+}
+
+export default async function SignInPage({ searchParams }: PageProps<"/auth/sign-in">) {
+  const next = safeNext((await searchParams).next);
+  if (await getCurrentUser()) redirect(next ?? "/closet");
+
+  return (
+    <div className="mx-auto max-w-md rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
+      <h1 className="mb-1 text-2xl font-bold text-stone-900">Welcome back</h1>
+      <p className="mb-6 text-sm text-stone-600">Sign in to see the fabrics saved in your closet.</p>
+      <AuthForm mode="sign-in" action={signInAction} next={next} />
+    </div>
+  );
+}
