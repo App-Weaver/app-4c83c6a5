@@ -16,6 +16,7 @@ export default async function SiteHeader() {
         </Link>
         <nav className="flex flex-wrap items-center gap-4 text-sm font-medium text-stone-700">
           <Link href="/" className="hover:text-teal-700">Fabrics</Link>
+          <Link href="/garment-care" className="hover:text-teal-700">Garment blends</Link>
           <Link href="/care-symbols" className="hover:text-teal-700">Care symbols</Link>
           <Link href="/closet" className="hover:text-teal-700">My closet</Link>
           {user ? (

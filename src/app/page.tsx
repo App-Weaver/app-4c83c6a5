@@ -23,6 +23,9 @@ export default function Home() {
           <a href="#fabrics" className="rounded-lg bg-white px-4 py-2 font-semibold text-teal-800 hover:bg-teal-50">
             Browse fabrics
           </a>
+          <Link href="/garment-care" className="rounded-lg border border-white/60 px-4 py-2 font-semibold hover:bg-white/10">
+            Care for a fabric blend
+          </Link>
           <Link href="/care-symbols" className="rounded-lg border border-white/60 px-4 py-2 font-semibold hover:bg-white/10">
             Decode care symbols
           </Link>
